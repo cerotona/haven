@@ -46,10 +46,10 @@
       <aside class="contact-note">
         <h2>Product questions</h2>
         <p>Find answers about ingredients, caffeine, and availability while HAVEN is in development.</p>
-        <p><a class="text-link" href="/#faq">Read the FAQ</a></p>
+        <p><a class="text-link" href="{{ url_for('home') }}#faq">Read the FAQ</a></p>
       </aside>
     </section>
   </main>
-  <footer class="footer"><div class="wrap"><a class="logo" href="/">HA<span>V</span>EN</a><p>Tropical fruit. Tea-derived caffeine. Coconut water.</p><p><a class="text-link" href="{{ url_for('privacy') }}">Privacy Policy</a></p></div></footer>
+  <footer class="footer"><div class="wrap"><a class="logo" href="{{ url_for('home') }}">HA<span>V</span>EN</a><p>Tropical fruit. Tea-derived caffeine. Coconut water.</p><p><a class="text-link" href="{{ url_for('privacy') }}">Privacy Policy</a></p></div></footer>
 </body>
 </html>

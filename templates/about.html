@@ -57,11 +57,11 @@
         <aside class="note dark" aria-labelledby="haven-status">
           <h2 id="haven-status">Where HAVEN stands today</h2>
           <p>I’m developing the formula and exploring Guava, Mango, and Dragon Fruit. Final nutrition details will come once the recipe is verified.</p>
-          <p><a class="text-link" href="/#flavors">Explore the flavors</a></p>
+          <p><a class="text-link" href="{{ url_for('home') }}#flavors">Explore the flavors</a></p>
         </aside>
       </div>
     </section>
   </main>
-  <footer class="footer"><div class="wrap"><a class="logo" href="/">HA<span>V</span>EN</a><p>Made with intention. Still being built.</p><p><a class="text-link" href="{{ url_for('privacy') }}">Privacy Policy</a></p></div></footer>
+  <footer class="footer"><div class="wrap"><a class="logo" href="{{ url_for('home') }}">HA<span>V</span>EN</a><p>Made with intention. Still being built.</p><p><a class="text-link" href="{{ url_for('privacy') }}">Privacy Policy</a></p></div></footer>
 </body>
 </html>
