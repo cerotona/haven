@@ -1,0 +1,3624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haven — Tea-Powered Fruit Energy</title>
+    <meta name="description" content="Haven is a tea-powered fruit energy beverage made with green tea extract, real fruit, and coconut water. Currently in development — join the list for launch updates.">
+    <meta name="theme-color" content="#0a0a0f">
+    <meta property="og:title" content="Haven — Tea-Powered Fruit Energy">
+    <meta property="og:description" content="Fruit-forward energy brewed with green tea. Real fruit. Coconut water. Currently in development.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Haven — Tea-Powered Fruit Energy">
+    <meta name="twitter:description" content="Fruit-forward energy brewed with green tea. Real fruit. Coconut water. Currently in development.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0a0f;
+            --bg-deep: #0d0b1a;
+            --bg-navy: #0a0e1a;
+            --guava-pink: #ff4d8d;
+            --guava-light: #ff7eb3;
+            --mango-orange: #ff8c2e;
+            --mango-yellow: #ffd93d;
+            --dragon-pink: #ff2d78;
+            --dragon-white: #f8f0ff;
+            --electric-lime: #a8ff3e;
+            --tropical-green: #00e676;
+            --accent-purple: #7c3aed;
+            --accent-blue: #3b82f6;
+            --text-white: #ffffff;
+            --text-gray: #a0a0b0;
+            --text-light: #e0e0e8;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-bg-strong: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.03;
+            z-index: 9999;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+        }
+
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--guava-pink), var(--mango-orange), var(--electric-lime));
+            z-index: 10001;
+            transition: width 0.1s linear;
+            width: 0%;
+        }
+
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav.scrolled {
+            background: rgba(10, 10, 15, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .nav-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 4px;
+            background: linear-gradient(135deg, var(--guava-pink), var(--mango-orange), var(--electric-lime));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--guava-pink), var(--mango-orange));
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-white);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            padding: 0.6rem 1.5rem;
+            background: linear-gradient(135deg, var(--guava-pink), var(--mango-orange));
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(255, 77, 141, 0.4);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+            background: none;
+            border: none;
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 2px;
+            background: var(--text-white);
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10, 10, 15, 0.97);
+            backdrop-filter: blur(30px);
+            z-index: 999;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .mobile-menu.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .mobile-menu a {
+            color: var(--text-white);
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .mobile-menu a:hover {
+            color: var(--guava-pink);
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 6rem 2rem 4rem;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 30% 20%, rgba(124, 58, 237, 0.15) 0%, transparent 50%),
+                        radial-gradient(ellipse at 70% 80%, rgba(255, 77, 141, 0.1) 0%, transparent 50%),
+                        radial-gradient(ellipse at 50% 50%, rgba(255, 140, 46, 0.05) 0%, transparent 60%),
+                        var(--bg-deep);
+        }
+
+        .hero-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.4;
+            animation: pulseGlow 6s ease-in-out infinite;
+        }
+
+        .hero-glow-1 {
+            top: 10%;
+            left: 20%;
+            background: var(--guava-pink);
+            opacity: 0.15;
+        }
+
+        .hero-glow-2 {
+            bottom: 10%;
+            right: 20%;
+            background: var(--mango-orange);
+            opacity: 0.12;
+        }
+
+        .hero-glow-3 {
+            top: 40%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent-purple);
+            opacity: 0.1;
+            width: 800px;
+            height: 800px;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); opacity: 0.15; }
+            50% { transform: scale(1.1); opacity: 0.2; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 1200px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-gray);
+            margin-bottom: 2rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 900;
+            line-height: 1.05;
+            margin-bottom: 1.5rem;
+            letter-spacing: -2px;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero-title .gradient-text {
+            background: linear-gradient(135deg, var(--guava-pink), var(--mango-orange), var(--mango-yellow), var(--electric-lime));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            color: var(--text-gray);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            font-weight: 300;
+            line-height: 1.7;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 4rem;
+            animation: fadeInUp 0.8s ease 0.6s both;
+        }
+
+        .btn-primary {
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--guava-pink), var(--mango-orange));
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 77, 141, 0.4);
+        }
+
+        .btn-secondary {
+            padding: 1rem 2.5rem;
+            background: transparent;
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            color: var(--text-white);
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: var(--glass-bg-strong);
+            border-color: var(--guava-pink);
+            transform: translateY(-3px);
+        }
+
+        .btn-large {
+            padding: 1.2rem 3rem;
+            font-size: 1rem;
+        }
+
+        .hero-cans {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 2rem;
+            animation: fadeInUp 1s ease 0.8s both;
+            perspective: 1000px;
+        }
+
+        .can-wrapper {
+            position: relative;
+            animation: floatCan 4s ease-in-out infinite;
+            transition: transform 0.3s ease;
+        }
+
+        .can-wrapper:hover {
+            transform: translateY(-20px) scale(1.05) !important;
+        }
+
+        .can-wrapper:nth-child(1) {
+            transform: rotate(-3deg);
+            --rotation: -3deg;
+        }
+
+        .can-wrapper:nth-child(2) {
+            animation-delay: 0.5s;
+            transform: translateY(-10px);
+            --rotation: 0deg;
+        }
+
+        .can-wrapper:nth-child(3) {
+            animation-delay: 1s;
+            transform: rotate(3deg);
+            --rotation: 3deg;
+        }
+
+        @keyframes floatCan {
+            0%, 100% { transform: translateY(0) rotate(var(--rotation, 0deg)); }
+            50% { transform: translateY(-15px) rotate(var(--rotation, 0deg)); }
+        }
+
+        .can {
+            width: 80px;
+            height: 200px;
+            position: relative;
+            border-radius: 12px 12px 8px 8px;
+            overflow: hidden;
+            background: linear-gradient(135deg,
+                rgba(255,255,255,0.08) 0%,
+                rgba(255,255,255,0.03) 50%,
+                rgba(255,255,255,0.06) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, 0.6),
+                0 10px 30px rgba(0, 0, 0, 0.4),
+                inset -8px 0 20px rgba(0, 0, 0, 0.3),
+                inset 8px 0 20px rgba(255, 255, 255, 0.1),
+                0 0 0 1px rgba(255,255,255,0.05);
+            transform-style: preserve-3d;
+            perspective: 500px;
+        }
+
+        .can::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                linear-gradient(90deg,
+                    rgba(0,0,0,0.3) 0%,
+                    rgba(0,0,0,0.1) 15%,
+                    rgba(255,255,255,0.15) 30%,
+                    rgba(255,255,255,0.25) 50%,
+                    rgba(255,255,255,0.15) 70%,
+                    rgba(0,0,0,0.1) 85%,
+                    rgba(0,0,0,0.3) 100%),
+                linear-gradient(180deg,
+                    rgba(255,255,255,0.1) 0%,
+                    transparent 20%,
+                    transparent 80%,
+                    rgba(0,0,0,0.2) 100%);
+            z-index: 3;
+            border-radius: inherit;
+        }
+
+        .can::after {
+            content: '';
+            position: absolute;
+            top: 10%;
+            left: 20%;
+            width: 4px;
+            height: 70%;
+            background: linear-gradient(to bottom,
+                rgba(255,255,255,0.5),
+                rgba(255,255,255,0.2),
+                transparent);
+            border-radius: 50%;
+            z-index: 4;
+            filter: blur(1px);
+        }
+
+        .can-liquid {
+            position: absolute;
+            bottom: 5%;
+            left: 3%;
+            right: 3%;
+            height: 80%;
+            border-radius: 4px;
+            opacity: 0.95;
+        }
+
+        .can-liquid.guava {
+            background: linear-gradient(to top,
+                #ff2d78 0%,
+                #ff4d8d 20%,
+                #ff6b9d 50%,
+                #ff8fb1 80%,
+                #ffb0c8 100%);
+            box-shadow:
+                inset -3px 0 8px rgba(0,0,0,0.2),
+                inset 3px 0 8px rgba(255,255,255,0.2);
+        }
+
+        .can-liquid.mango {
+            background: linear-gradient(to top,
+                #ff6600 0%,
+                #ff8c2e 20%,
+                #ffa726 50%,
+                #ffb74d 80%,
+                #ffd54f 100%);
+            box-shadow:
+                inset -3px 0 8px rgba(0,0,0,0.2),
+                inset 3px 0 8px rgba(255,255,255,0.2);
+        }
+
+        .can-liquid.dragon {
+            background: linear-gradient(to top,
+                #0d0515 0%,
+                #1a0a2e 15%,
+                #2d1545 30%,
+                #4a1a5e 50%,
+                #6b2078 70%,
+                #8b2590 85%,
+                #a02da5 100%);
+            box-shadow:
+                inset -3px 0 8px rgba(0,0,0,0.3),
+                inset 3px 0 8px rgba(255,255,255,0.15),
+                0 0 15px rgba(160, 45, 165, 0.3);
+        }
+
+        .can-top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 14%;
+            background: linear-gradient(to bottom,
+                #e8e8ec 0%,
+                #c0c0c8 20%,
+                #a8a8b0 40%,
+                #b8b8c0 60%,
+                #909098 80%,
+                #707078 100%);
+            border-radius: 12px 12px 0 0;
+            z-index: 2;
+            box-shadow:
+                inset 0 2px 4px rgba(255,255,255,0.4),
+                inset 0 -2px 4px rgba(0,0,0,0.3),
+                0 2px 6px rgba(0,0,0,0.3);
+        }
+
+        .can-top::before {
+            content: '';
+            position: absolute;
+            top: 25%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70%;
+            height: 50%;
+            background: linear-gradient(to bottom,
+                rgba(200,200,210,0.6),
+                rgba(150,150,160,0.4));
+            border-radius: 50%;
+            border: 1px solid rgba(100,100,110,0.3);
+        }
+
+        .can-top::after {
+            content: '';
+            position: absolute;
+            top: 35%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 22px;
+            height: 7px;
+            background: linear-gradient(to bottom,
+                rgba(180, 180, 190, 0.9),
+                rgba(120, 120, 130, 0.9));
+            border-radius: 4px;
+            box-shadow:
+                inset 0 1px 2px rgba(255,255,255,0.3),
+                0 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .can-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 5%;
+            background: linear-gradient(to bottom,
+                #808088,
+                #606068,
+                #505058);
+            border-radius: 0 0 8px 8px;
+            z-index: 2;
+            box-shadow: inset 0 2px 3px rgba(0,0,0,0.4);
+        }
+
+        .can-label {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 5;
+            text-align: center;
+            width: 100%;
+        }
+
+        .can-label-brand {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            color: rgba(255, 255, 255, 0.95);
+            text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+        }
+
+        .can-label-flavor {
+            font-size: 0.5rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 4px;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+        }
+
+        .can-large {
+            width: 140px;
+            height: 340px;
+        }
+
+        .can-large .can-top {
+            height: 12%;
+        }
+
+        .can-large .can-label-brand {
+            font-size: 1.1rem;
+            letter-spacing: 5px;
+        }
+
+        .can-large .can-label-flavor {
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            margin-top: 8px;
+        }
+
+        .can-large .can-top::after {
+            width: 30px;
+            height: 12px;
+        }
+
+        .can-shine {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                linear-gradient(105deg,
+                    transparent 25%,
+                    rgba(255, 255, 255, 0.03) 35%,
+                    rgba(255, 255, 255, 0.12) 45%,
+                    rgba(255, 255, 255, 0.2) 50%,
+                    rgba(255, 255, 255, 0.12) 55%,
+                    rgba(255, 255, 255, 0.03) 65%,
+                    transparent 75%);
+            z-index: 6;
+            border-radius: inherit;
+            pointer-events: none;
+        }
+
+        .can-edge {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            bottom: 0;
+            background: linear-gradient(to bottom,
+                rgba(255,255,255,0.3),
+                rgba(255,255,255,0.1),
+                rgba(255,255,255,0.2));
+            z-index: 7;
+            border-radius: 12px 0 0 8px;
+        }
+
+        .can-edge-right {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 2px;
+            bottom: 0;
+            background: linear-gradient(to bottom,
+                rgba(0,0,0,0.2),
+                rgba(0,0,0,0.3),
+                rgba(0,0,0,0.2));
+            z-index: 7;
+            border-radius: 0 12px 8px 0;
+        }
+
+        .can-bubbles {
+            position: absolute;
+            bottom: 10%;
+            left: 0;
+            right: 0;
+            height: 60%;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .can-bubble {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: bubbleRise 3s ease-in-out infinite;
+        }
+
+        .can-bubble:nth-child(1) { left: 20%; animation-delay: 0s; animation-duration: 3.5s; }
+        .can-bubble:nth-child(2) { left: 40%; animation-delay: 0.8s; animation-duration: 4s; width: 3px; height: 3px; }
+        .can-bubble:nth-child(3) { left: 60%; animation-delay: 1.5s; animation-duration: 3s; }
+        .can-bubble:nth-child(4) { left: 75%; animation-delay: 2.2s; animation-duration: 3.8s; width: 2px; height: 2px; }
+        .can-bubble:nth-child(5) { left: 35%; animation-delay: 0.5s; animation-duration: 4.2s; width: 3px; height: 3px; }
+
+        @keyframes bubbleRise {
+            0% { bottom: 0; opacity: 0; }
+            20% { opacity: 0.6; }
+            80% { opacity: 0.3; }
+            100% { bottom: 100%; opacity: 0; }
+        }
+
+        .can-rim {
+            position: absolute;
+            top: 13%;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg,
+                rgba(150, 150, 160, 0.2),
+                rgba(200, 200, 210, 0.5),
+                rgba(220, 220, 230, 0.7),
+                rgba(200, 200, 210, 0.5),
+                rgba(150, 150, 160, 0.2));
+            z-index: 5;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .can-liquid::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: scaleX(0.85);
+            filter: blur(1px);
+        }
+
+        .can-curve {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg,
+                rgba(0,0,0,0.25) 0%,
+                rgba(0,0,0,0.05) 10%,
+                transparent 25%,
+                rgba(255,255,255,0.03) 45%,
+                rgba(255,255,255,0.06) 50%,
+                rgba(255,255,255,0.03) 55%,
+                transparent 75%,
+                rgba(0,0,0,0.05) 90%,
+                rgba(0,0,0,0.25) 100%);
+            z-index: 8;
+            border-radius: inherit;
+            pointer-events: none;
+        }
+
+        .can-shadow {
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            height: 25px;
+            background: radial-gradient(ellipse, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.2) 40%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(8px);
+            animation: shadowPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes shadowPulse {
+            0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.8; }
+            50% { transform: translateX(-50%) scale(0.85); opacity: 0.5; }
+        }
+
+        .floating-fruits {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .fruit-shape {
+            position: absolute;
+            border-radius: 50%;
+            animation: floatFruit 8s ease-in-out infinite;
+        }
+
+        .fruit-shape:nth-child(1) {
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, var(--guava-pink), transparent);
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+            opacity: 0.3;
+        }
+
+        .fruit-shape:nth-child(2) {
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle, var(--mango-orange), transparent);
+            top: 60%;
+            right: 15%;
+            animation-delay: 2s;
+            opacity: 0.3;
+        }
+
+        .fruit-shape:nth-child(3) {
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle, var(--dragon-pink), transparent);
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+            opacity: 0.25;
+        }
+
+        .fruit-shape:nth-child(4) {
+            width: 35px;
+            height: 35px;
+            background: radial-gradient(circle, var(--electric-lime), transparent);
+            top: 30%;
+            right: 25%;
+            animation-delay: 1s;
+            opacity: 0.2;
+        }
+
+        @keyframes floatFruit {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-20px) rotate(5deg); }
+            50% { transform: translateY(-10px) rotate(-3deg); }
+            75% { transform: translateY(-25px) rotate(3deg); }
+        }
+
+        .hero-tea-leaf {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            top: 15%;
+            right: 12%;
+            opacity: 0.5;
+            animation: floatFruit 10s ease-in-out infinite;
+            animation-delay: 1.5s;
+        }
+
+        .section {
+            padding: 8rem 2rem;
+            position: relative;
+        }
+
+        .section-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-gray);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 4rem;
+            line-height: 1.7;
+        }
+
+        .gradient-line {
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--guava-pink), var(--mango-orange), var(--electric-lime));
+            margin: 0 auto 2rem;
+            border-radius: 2px;
+        }
+
+        .flavors-section {
+            background: var(--bg-deep);
+        }
+
+        .flavor-card {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            padding: 4rem;
+            border-radius: 30px;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .flavor-card:hover {
+            transform: scale(1.01);
+        }
+
+        .flavor-card.guava-card {
+            background: linear-gradient(135deg, rgba(255, 77, 141, 0.15), rgba(255, 126, 179, 0.05));
+            border: 1px solid rgba(255, 77, 141, 0.2);
+        }
+
+        .flavor-card.mango-card {
+            background: linear-gradient(135deg, rgba(255, 140, 46, 0.15), rgba(255, 217, 61, 0.05));
+            border: 1px solid rgba(255, 140, 46, 0.2);
+        }
+
+        .flavor-card.dragon-card {
+            background: linear-gradient(135deg, rgba(160, 45, 165, 0.12), rgba(255, 45, 120, 0.08));
+            border: 1px solid rgba(160, 45, 165, 0.25);
+        }
+
+        .flavor-card-content {
+            flex: 1;
+        }
+
+        .flavor-tag {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: var(--glass-bg-strong);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            font-size: 0.7rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-gray);
+            margin-bottom: 1rem;
+        }
+
+        .guava-card .flavor-tag {
+            border-color: rgba(255, 77, 141, 0.3);
+            color: var(--guava-pink);
+            background: rgba(255, 77, 141, 0.08);
+        }
+
+        .mango-card .flavor-tag {
+            border-color: rgba(255, 140, 46, 0.3);
+            color: var(--mango-orange);
+            background: rgba(255, 140, 46, 0.08);
+        }
+
+        .dragon-card .flavor-tag {
+            border-color: rgba(160, 45, 165, 0.3);
+            color: #e040fb;
+            background: rgba(160, 45, 165, 0.08);
+        }
+
+        .flavor-card-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .flavor-card-title.guava { color: var(--guava-pink); }
+        .flavor-card-title.mango { color: var(--mango-orange); }
+        .flavor-card-title.dragon {
+            color: #e040fb;
+            text-shadow: 0 0 20px rgba(224, 64, 251, 0.3);
+        }
+
+        .flavor-card-desc {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .flavor-card-visual {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .flavor-glow {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.4;
+        }
+
+        .flavor-glow.guava { background: var(--guava-pink); }
+        .flavor-glow.mango { background: var(--mango-orange); }
+        .flavor-glow.dragon { background: #a02da5; opacity: 0.5; }
+
+        .taste-section {
+            background: var(--bg-deep);
+            overflow: hidden;
+        }
+
+        .taste-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .taste-visual {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+        }
+
+        .taste-circle {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 40% 40%,
+                rgba(168, 255, 62, 0.08) 0%,
+                rgba(0, 230, 118, 0.04) 40%,
+                transparent 70%);
+            border: 1px solid rgba(168, 255, 62, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .taste-circle-inner {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 40% 40%,
+                rgba(255, 77, 141, 0.06) 0%,
+                rgba(255, 140, 46, 0.03) 50%,
+                transparent 70%);
+            border: 1px solid rgba(255, 77, 141, 0.08);
+            position: absolute;
+        }
+
+        .tea-leaf-svg {
+            width: 120px;
+            height: 120px;
+            position: relative;
+            z-index: 2;
+            animation: gentleRotate 20s linear infinite;
+        }
+
+        @keyframes gentleRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .taste-dots {
+            position: absolute;
+            display: flex;
+            gap: 1rem;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .taste-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            opacity: 0.6;
+        }
+
+        .taste-text {
+            max-width: 500px;
+        }
+
+        .taste-lead {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .taste-text p {
+            color: var(--text-gray);
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 1.2rem;
+        }
+
+        .taste-text em {
+            color: var(--electric-lime);
+            font-style: normal;
+            font-weight: 500;
+        }
+
+        .taste-notes {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .taste-note {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .taste-note-label {
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-gray);
+            opacity: 0.6;
+        }
+
+        .taste-note-value {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-light);
+        }
+
+        .inside-section {
+            background: var(--bg-dark);
+        }
+
+        .inside-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .inside-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 3rem 2rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .inside-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .inside-card-featured {
+            border-color: rgba(168, 255, 62, 0.2);
+            background: linear-gradient(135deg, rgba(168, 255, 62, 0.05), rgba(0, 230, 118, 0.02));
+            position: relative;
+        }
+
+        .inside-card-featured::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--electric-lime), var(--tropical-green));
+            border-radius: 24px 24px 0 0;
+            opacity: 0.6;
+        }
+
+        .inside-card-badge {
+            display: inline-block;
+            font-size: 0.65rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--electric-lime);
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            padding: 0.3rem 0.8rem;
+            background: rgba(168, 255, 62, 0.08);
+            border: 1px solid rgba(168, 255, 62, 0.15);
+            border-radius: 50px;
+        }
+
+        .inside-card-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .inside-card-icon.coconut {
+            background: linear-gradient(135deg, rgba(139, 195, 74, 0.2), rgba(76, 175, 80, 0.1));
+            border: 1px solid rgba(139, 195, 74, 0.3);
+        }
+
+        .inside-card-icon.tea {
+            background: linear-gradient(135deg, rgba(168, 255, 62, 0.2), rgba(0, 230, 118, 0.1));
+            border: 1px solid rgba(168, 255, 62, 0.3);
+        }
+
+        .inside-card-icon.fruit {
+            background: linear-gradient(135deg, rgba(255, 77, 141, 0.2), rgba(255, 140, 46, 0.1));
+            border: 1px solid rgba(255, 77, 141, 0.3);
+        }
+
+        .inside-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .inside-card p {
+            color: var(--text-gray);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .inside-card .highlight {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.4rem 1rem;
+            background: rgba(168, 255, 62, 0.1);
+            border: 1px solid rgba(168, 255, 62, 0.2);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            color: var(--electric-lime);
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .inside-card .note {
+            display: block;
+            margin-top: 0.8rem;
+            font-size: 0.8rem;
+            color: var(--text-gray);
+            font-style: italic;
+            opacity: 0.7;
+        }
+
+        .stats-section {
+            background: var(--bg-dark);
+            text-align: center;
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--guava-pink), var(--mango-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .stat-unit {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            font-weight: 500;
+            margin-top: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-gray);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 0.3rem;
+        }
+
+        .stats-note {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            max-width: 500px;
+            margin: 0 auto;
+            line-height: 1.7;
+            opacity: 0.8;
+        }
+
+        .product-info-block {
+            margin-top: 4rem;
+            padding: 3rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            backdrop-filter: blur(10px);
+        }
+
+        .product-info-heading {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--guava-pink), var(--mango-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+        }
+
+        .product-info-desc {
+            color: var(--text-gray);
+            text-align: center;
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .fruit-nutrients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .fruit-nutrient-card {
+            padding: 2rem;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            transition: all 0.3s ease;
+        }
+
+        .fruit-nutrient-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .fruit-nutrient-card.guava-nutrient {
+            border-color: rgba(255, 77, 141, 0.3);
+            background: linear-gradient(135deg, rgba(255, 77, 141, 0.08), rgba(255, 126, 179, 0.03));
+        }
+
+        .fruit-nutrient-card.mango-nutrient {
+            border-color: rgba(255, 140, 46, 0.3);
+            background: linear-gradient(135deg, rgba(255, 140, 46, 0.08), rgba(255, 217, 61, 0.03));
+        }
+
+        .fruit-nutrient-card.dragon-nutrient {
+            border-color: rgba(160, 45, 165, 0.3);
+            background: linear-gradient(135deg, rgba(160, 45, 165, 0.08), rgba(255, 45, 120, 0.03));
+        }
+
+        .fruit-nutrient-card h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        .guava-nutrient h4 { color: var(--guava-pink); }
+        .mango-nutrient h4 { color: var(--mango-orange); }
+        .dragon-nutrient h4 { color: #e040fb; }
+
+        .nutrient-lead {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.2rem;
+            font-style: italic;
+        }
+
+        .nutrient-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nutrient-list li {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            padding: 0.4rem 0;
+            padding-left: 1.2rem;
+            position: relative;
+            line-height: 1.5;
+        }
+
+        .nutrient-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+
+        .guava-nutrient .nutrient-list li::before { background: var(--guava-pink); }
+        .mango-nutrient .nutrient-list li::before { background: var(--mango-orange); }
+        .dragon-nutrient .nutrient-list li::before { background: #e040fb; }
+
+        .story-section {
+            background: var(--bg-deep);
+        }
+
+        .story-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .story-lead {
+            font-size: 1.3rem;
+            color: var(--text-light);
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+
+        .story-content p {
+            color: var(--text-gray);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .story-content em {
+            color: var(--electric-lime);
+            font-style: normal;
+            font-weight: 500;
+        }
+
+        .story-timeline {
+            margin: 3rem 0;
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .story-timeline::before {
+            content: '';
+            position: absolute;
+            left: 6px;
+            top: 8px;
+            bottom: 8px;
+            width: 1px;
+            background: linear-gradient(to bottom, var(--guava-pink), var(--electric-lime));
+            opacity: 0.3;
+        }
+
+        .story-timeline-item {
+            position: relative;
+            padding-bottom: 2rem;
+            padding-left: 1.5rem;
+        }
+
+        .story-timeline-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .story-timeline-marker {
+            position: absolute;
+            left: -2rem;
+            top: 6px;
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background: var(--glass-bg-strong);
+            border: 2px solid var(--glass-border);
+            transition: all 0.3s ease;
+        }
+
+        .story-timeline-marker-active {
+            background: var(--electric-lime);
+            border-color: var(--electric-lime);
+            box-shadow: 0 0 12px rgba(168, 255, 62, 0.3);
+        }
+
+        .story-timeline-content {
+            text-align: left;
+        }
+
+        .story-timeline-label {
+            display: inline-block;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--electric-lime);
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+
+        .story-timeline-content p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .story-pillars {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 3rem;
+        }
+
+        .story-pill {
+            padding: 0.7rem 1.5rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .story-pill:hover {
+            border-color: var(--guava-pink);
+            background: rgba(255, 77, 141, 0.1);
+        }
+
+        .transparency-section {
+            background: var(--bg-dark);
+        }
+
+        .transparency-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .transparency-content > p {
+            color: var(--text-gray);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 3rem;
+        }
+
+        .transparency-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .transparency-item {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: left;
+            transition: all 0.3s ease;
+        }
+
+        .transparency-item:hover {
+            border-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-3px);
+        }
+
+        .transparency-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--glass-bg-strong);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            color: var(--electric-lime);
+        }
+
+        .transparency-item h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+        }
+
+        .transparency-item p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .faq-section {
+            background: var(--bg-dark);
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            margin-bottom: 1rem;
+            background: var(--glass-bg);
+            transition: all 0.3s ease;
+            scroll-margin-top: 100px;
+        }
+
+        .faq-item:hover {
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 0;
+            background: none;
+            color: inherit;
+            font: inherit;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:focus-visible {
+            outline: 2px solid var(--electric-lime);
+            outline-offset: -2px;
+        }
+
+        .faq-question:hover {
+            background: var(--glass-bg-strong);
+        }
+
+        .faq-question h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-white);
+        }
+
+        .faq-toggle {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--glass-bg-strong);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+            margin-left: 1rem;
+        }
+
+        .faq-toggle svg {
+            width: 14px;
+            height: 14px;
+            transition: transform 0.3s ease;
+            stroke: var(--text-light);
+        }
+
+        .faq-item.active .faq-toggle {
+            background: linear-gradient(135deg, var(--guava-pink), var(--mango-orange));
+            border-color: transparent;
+        }
+
+        .faq-item.active .faq-toggle svg {
+            transform: rotate(180deg);
+            stroke: white;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .faq-answer-inner {
+            padding: 0 2rem 1.5rem;
+            color: var(--text-gray);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+        }
+
+        .email-section {
+            background: var(--bg-deep);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .email-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at center, rgba(124, 58, 237, 0.1) 0%, transparent 70%);
+        }
+
+        .email-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .email-content h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 1rem;
+        }
+
+        .email-content p {
+            color: var(--text-gray);
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        .final-cta {
+            padding: 8rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            background: var(--bg-deep);
+        }
+
+        .final-cta-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+        }
+
+        .final-cta-glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+        }
+
+        .final-cta-glow-1 {
+            width: 500px;
+            height: 500px;
+            top: -100px;
+            left: -100px;
+            background: var(--guava-pink);
+            opacity: 0.08;
+        }
+
+        .final-cta-glow-2 {
+            width: 400px;
+            height: 400px;
+            bottom: -100px;
+            right: -100px;
+            background: var(--electric-lime);
+            opacity: 0.06;
+        }
+
+        .final-cta-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .final-cta h2 {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--text-white), var(--guava-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .final-cta p {
+            color: var(--text-gray);
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .final-cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .footer {
+            background: var(--bg-dark);
+            border-top: 1px solid var(--glass-border);
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 3rem;
+        }
+
+        .footer-brand {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 4px;
+            background: linear-gradient(135deg, var(--guava-pink), var(--mango-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-tagline {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-col h4 {
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .footer-col a, .footer-link-btn {
+            display: block;
+            color: var(--text-gray);
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+            background: none;
+            border: none;
+            cursor: pointer;
+            text-align: left;
+            padding: 0;
+            font-family: inherit;
+        }
+
+        .footer-col a:hover, .footer-link-btn:hover {
+            color: var(--guava-pink);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 3rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid var(--glass-border);
+            text-align: center;
+            color: var(--text-gray);
+            font-size: 0.85rem;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: linear-gradient(135deg, #1a1a2e, #16162a);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 3rem;
+            max-width: 450px;
+            width: 100%;
+            position: relative;
+            transform: scale(0.9) translateY(20px);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--glass-bg-strong);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text-light);
+            font-size: 1.2rem;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 77, 141, 0.2);
+            border-color: var(--guava-pink);
+        }
+
+        .modal h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal p {
+            color: var(--text-gray);
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .modal-input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: var(--text-white);
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .modal-input:focus {
+            border-color: var(--guava-pink);
+        }
+
+        .modal-input::placeholder {
+            color: var(--text-gray);
+        }
+
+        .modal-submit {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--guava-pink), var(--mango-orange));
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .modal-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 77, 141, 0.3);
+        }
+
+        .modal-success {
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        .modal-success h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--guava-pink), var(--mango-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .modal-success p {
+            color: var(--text-gray);
+            margin-bottom: 0;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--guava-pink), var(--mango-orange));
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(255, 77, 141, 0.3);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(255, 77, 141, 0.5);
+        }
+
+        .back-to-top svg {
+            width: 20px;
+            height: 20px;
+            stroke: white;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+
+            .can-wrapper {
+                animation: none !important;
+            }
+
+            .hero-glow {
+                animation: none !important;
+            }
+
+            .fruit-shape {
+                animation: none !important;
+            }
+
+            .can-bubble {
+                animation: none !important;
+            }
+
+            .can-shadow {
+                animation: none !important;
+            }
+
+            .tea-leaf-svg {
+                animation: none !important;
+            }
+
+            .scroll-progress {
+                transition: none;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .flavor-card {
+                flex-direction: column;
+                text-align: center;
+                padding: 3rem 2rem;
+                gap: 2rem;
+            }
+
+            .taste-layout {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .taste-visual {
+                min-height: 300px;
+            }
+
+            .taste-circle {
+                width: 250px;
+                height: 250px;
+            }
+
+            .taste-circle-inner {
+                width: 160px;
+                height: 160px;
+            }
+
+            .taste-text .section-title {
+                text-align: center !important;
+            }
+
+            .taste-text {
+                text-align: center;
+                max-width: 100%;
+            }
+
+            .taste-notes {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero-cans {
+                gap: 1rem;
+            }
+
+            .can {
+                width: 60px;
+                height: 150px;
+            }
+
+            .can-large {
+                width: 100px;
+                height: 260px;
+            }
+
+            .section {
+                padding: 5rem 1.5rem;
+            }
+
+            .stats-container {
+                gap: 2rem;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .taste-circle {
+                width: 200px;
+                height: 200px;
+            }
+
+            .taste-circle-inner {
+                width: 130px;
+                height: 130px;
+            }
+
+            .tea-leaf-svg {
+                width: 80px;
+                height: 80px;
+            }
+
+            .taste-notes {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+
+            .taste-note {
+                align-items: center;
+            }
+
+            .product-info-block {
+                padding: 2rem 1.5rem;
+            }
+
+            .fruit-nutrients-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-info-heading {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                max-width: 280px;
+                text-align: center;
+            }
+
+            .final-cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* Visual refinement layer */
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.045);
+            --glass-border: rgba(255, 255, 255, 0.13);
+            --glass-bg-strong: rgba(255, 255, 255, 0.09);
+            --surface-raised: rgba(22, 20, 42, 0.72);
+            --surface-soft: rgba(255, 255, 255, 0.025);
+            --shadow-soft: 0 18px 55px rgba(0, 0, 0, 0.24);
+            --shadow-deep: 0 28px 80px rgba(0, 0, 0, 0.38);
+        }
+
+        button,
+        input {
+            font-family: inherit;
+        }
+
+        :where(a, button, input, .faq-question):focus-visible {
+            outline: 2px solid var(--electric-lime);
+            outline-offset: 4px;
+        }
+
+        .nav {
+            padding: 1.15rem 2rem;
+        }
+
+        .nav-inner {
+            padding: 0.55rem 0.75rem 0.55rem 1.1rem;
+            border: 1px solid transparent;
+            border-radius: 18px;
+            transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .nav.scrolled .nav-inner {
+            background: rgba(10, 10, 15, 0.54);
+            border-color: rgba(255, 255, 255, 0.09);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.16);
+        }
+
+        .nav-cta,
+        .btn-primary,
+        .modal-submit {
+            box-shadow: 0 10px 26px rgba(255, 77, 141, 0.16);
+        }
+
+        .nav-cta:hover,
+        .btn-primary:hover,
+        .modal-submit:hover {
+            box-shadow: 0 16px 36px rgba(255, 77, 141, 0.28);
+        }
+
+        .nav-cta:active,
+        .btn-primary:active,
+        .btn-secondary:active,
+        .modal-submit:active {
+            transform: translateY(1px) scale(0.985);
+        }
+
+        .hero {
+            padding-top: 7rem;
+        }
+
+        .hero-bg {
+            background: radial-gradient(ellipse at 28% 18%, rgba(124, 58, 237, 0.12) 0%, transparent 46%),
+                        radial-gradient(ellipse at 72% 78%, rgba(255, 77, 141, 0.075) 0%, transparent 48%),
+                        linear-gradient(180deg, #100d1c 0%, var(--bg-deep) 60%, #0a0a0f 100%);
+        }
+
+        .hero-glow {
+            filter: blur(140px);
+            opacity: 0.72;
+        }
+
+        .hero-title {
+            letter-spacing: -3px;
+            text-shadow: 0 14px 45px rgba(0, 0, 0, 0.18);
+        }
+
+        .hero-subtitle {
+            max-width: 650px;
+            color: #b2b2c1;
+        }
+
+        .hero-cans {
+            gap: 2.5rem;
+            filter: drop-shadow(0 25px 35px rgba(0, 0, 0, 0.2));
+        }
+
+        .can {
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow:
+                0 24px 70px rgba(0, 0, 0, 0.52),
+                inset -8px 0 20px rgba(0, 0, 0, 0.28),
+                inset 8px 0 20px rgba(255, 255, 255, 0.08),
+                0 0 0 1px rgba(255, 255, 255, 0.04);
+        }
+
+        .section {
+            padding-top: 9rem;
+            padding-bottom: 9rem;
+        }
+
+        .section-title {
+            letter-spacing: -1.8px;
+        }
+
+        .section-subtitle {
+            color: #aaaaba;
+        }
+
+        .gradient-line {
+            height: 2px;
+            box-shadow: 0 0 18px rgba(255, 77, 141, 0.24);
+        }
+
+        .flavor-card,
+        .inside-card,
+        .product-info-block,
+        .transparency-item,
+        .faq-item {
+            box-shadow: var(--shadow-soft);
+        }
+
+        .flavor-card {
+            padding: 4.5rem;
+            border-radius: 26px;
+            transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .flavor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-deep);
+        }
+
+        .flavor-card.guava-card {
+            background: linear-gradient(135deg, rgba(255, 77, 141, 0.13), rgba(255, 126, 179, 0.035) 70%), var(--surface-soft);
+        }
+
+        .flavor-card.mango-card {
+            background: linear-gradient(135deg, rgba(255, 140, 46, 0.13), rgba(255, 217, 61, 0.035) 70%), var(--surface-soft);
+        }
+
+        .flavor-card.dragon-card {
+            background: linear-gradient(135deg, rgba(160, 45, 165, 0.11), rgba(255, 45, 120, 0.045) 70%), var(--surface-soft);
+        }
+
+        .flavor-tag {
+            font-weight: 600;
+            background: rgba(10, 10, 15, 0.18);
+        }
+
+        .flavor-card-desc {
+            max-width: 540px;
+            color: #b0b0c0;
+        }
+
+        .flavor-glow {
+            filter: blur(72px);
+            opacity: 0.28;
+        }
+
+        .inside-card,
+        .product-info-block,
+        .transparency-item {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.018));
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        .inside-card:hover,
+        .transparency-item:hover,
+        .fruit-nutrient-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255, 255, 255, 0.25);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .product-info-block {
+            border-radius: 26px;
+        }
+
+        .stats-container {
+            gap: 5rem;
+        }
+
+        .stat-item {
+            min-width: 130px;
+        }
+
+        .stat-number {
+            text-shadow: 0 8px 26px rgba(255, 77, 141, 0.15);
+        }
+
+        .story-pill:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255, 77, 141, 0.7);
+            box-shadow: 0 8px 22px rgba(255, 77, 141, 0.12);
+        }
+
+        .faq-item {
+            overflow: hidden;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.018));
+        }
+
+        .faq-item:hover,
+        .faq-item.active {
+            border-color: rgba(168, 255, 62, 0.26);
+        }
+
+        .faq-question {
+            padding: 1.35rem 1.5rem;
+        }
+
+        .faq-question:hover {
+            background: rgba(255, 255, 255, 0.055);
+        }
+
+        .faq-answer-inner {
+            padding: 0 1.5rem 1.5rem;
+            color: #aaaaba;
+        }
+
+        .email-section {
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .email-content,
+        .final-cta-content {
+            max-width: 680px;
+        }
+
+        .final-cta {
+            padding-top: 10rem;
+            padding-bottom: 10rem;
+        }
+
+        .footer {
+            padding-top: 5rem;
+        }
+
+        .footer-col a,
+        .footer-link-btn {
+            padding: 0.18rem 0;
+        }
+
+        .modal-overlay {
+            background: rgba(5, 5, 10, 0.84);
+        }
+
+        .modal {
+            background: linear-gradient(145deg, rgba(30, 29, 52, 0.98), rgba(17, 17, 32, 0.98));
+            border-color: rgba(255, 255, 255, 0.16);
+            box-shadow: var(--shadow-deep);
+        }
+
+        .modal-close:hover,
+        .modal-close:focus-visible {
+            background: rgba(255, 77, 141, 0.18);
+            border-color: var(--guava-pink);
+            color: white;
+        }
+
+        .modal-input:focus {
+            border-color: var(--guava-pink);
+            box-shadow: 0 0 0 3px rgba(255, 77, 141, 0.14);
+        }
+
+        .back-to-top {
+            box-shadow: 0 12px 30px rgba(255, 77, 141, 0.24);
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                padding: 0.8rem 1rem;
+            }
+
+            .nav-inner {
+                padding-left: 0.9rem;
+            }
+
+            .hero {
+                padding-top: 6.5rem;
+            }
+
+            .hero-title {
+                letter-spacing: -1.5px;
+            }
+
+            .hero-cans {
+                gap: 1.25rem;
+            }
+
+            .section {
+                padding-top: 6.5rem;
+                padding-bottom: 6.5rem;
+            }
+
+            .flavor-card {
+                padding: 3rem 1.5rem;
+                border-radius: 22px;
+            }
+
+            .stats-container {
+                gap: 2.5rem;
+            }
+
+            .product-info-block {
+                padding: 2rem 1.25rem;
+            }
+
+            .final-cta {
+                padding-top: 7rem;
+                padding-bottom: 7rem;
+            }
+
+            .modal-overlay {
+                padding: 1rem;
+            }
+
+            .modal {
+                padding: 2.5rem 1.5rem 1.75rem;
+                border-radius: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-logo {
+                font-size: 1.5rem;
+            }
+
+            .hero {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+
+            .hero-badge {
+                padding: 0.45rem 0.9rem;
+                letter-spacing: 1.4px;
+            }
+
+            .hero-cans {
+                gap: 0.8rem;
+            }
+
+            .section-title {
+                letter-spacing: -1px;
+            }
+
+            .faq-question {
+                padding: 1.2rem 1rem;
+            }
+
+            .faq-answer-inner {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="scroll-progress" id="scrollProgress" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Page scroll progress"></div>
+
+    <nav class="nav" id="navbar" role="navigation" aria-label="Main navigation">
+        <div class="nav-inner">
+            <a href="#home" class="nav-logo" aria-label="Haven - Home">HAVEN</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#flavors">Flavors</a></li>
+                <li><a href="#inside">Ingredients</a></li>
+                <li><a href="#story">Our Story</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><button class="nav-cta" id="earlyAccessBtn">Get Early Access</button></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Mobile navigation">
+        <a href="#home" class="mobile-link">Home</a>
+        <a href="#flavors" class="mobile-link">Flavors</a>
+        <a href="#inside" class="mobile-link">Ingredients</a>
+        <a href="#story" class="mobile-link">Our Story</a>
+        <a href="#faq" class="mobile-link">FAQ</a>
+        <button class="nav-cta" id="earlyAccessBtnMobile">Get Early Access</button>
+    </div>
+
+    <section class="hero" id="home" aria-label="Hero">
+        <div class="hero-bg"></div>
+        <div class="hero-glow hero-glow-1"></div>
+        <div class="hero-glow hero-glow-2"></div>
+        <div class="hero-glow hero-glow-3"></div>
+
+        <div class="floating-fruits" aria-hidden="true">
+            <div class="fruit-shape"></div>
+            <div class="fruit-shape"></div>
+            <div class="fruit-shape"></div>
+            <div class="fruit-shape"></div>
+            <svg class="hero-tea-leaf" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M40 10 C25 22, 18 38, 22 55 C26 68, 37 72, 40 72 C43 72, 54 68, 58 55 C62 38, 55 22, 40 10Z" fill="rgba(168,255,62,0.06)" stroke="rgba(168,255,62,0.1)" stroke-width="0.5"/>
+                <path d="M40 18 L40 65" stroke="rgba(168,255,62,0.08)" stroke-width="0.5"/>
+            </svg>
+        </div>
+
+        <div class="hero-content">
+            <div class="hero-badge">Tea-Powered Fruit Energy</div>
+            <h1 class="hero-title">
+                <span class="gradient-text">ENERGY,</span><br>
+                <span class="gradient-text">BREWED DIFFERENTLY.</span>
+            </h1>
+            <p class="hero-subtitle">
+                Tropical fruit brewed with green tea. Caffeine from real tea leaves — not a lab. Coconut water for natural electrolytes. Built to taste like something you'd actually finish.
+            </p>
+            <div class="hero-buttons">
+                <a href="#flavors" class="btn-primary">Explore the Flavors</a>
+                <button class="btn-secondary" id="earlyAccessBtnHero">Get Early Access</button>
+            </div>
+
+            <div class="hero-cans" aria-label="Haven product cans in three flavors">
+                <div class="can-wrapper">
+                    <div class="can">
+                        <div class="can-top"></div>
+                        <div class="can-rim"></div>
+                        <div class="can-edge"></div>
+                        <div class="can-edge-right"></div>
+                        <div class="can-liquid guava">
+                            <div class="can-bubbles">
+                                <div class="can-bubble"></div>
+                                <div class="can-bubble"></div>
+                                <div class="can-bubble"></div>
+                                <div class="can-bubble"></div>
+                                <div class="can-bubble"></div>
+                            </div>
+                        </div>
+                        <div class="can-shine"></div>
+                        <div class="can-curve"></div>
+                        <div class="can-label">
+                            <div class="can-label-brand">HAVEN</div>
+                            <div class="can-label-flavor">GUAVA</div>
+                        </div>
+                        <div class="can-bottom"></div>
+                    </div>
+                    <div class="can-shadow"></div>
+                </div>
+                <div class="can-wrapper">
+                    <div class="can">
+                        <div class="can-top"></div>
+                        <div class="can-rim"></div>
+                        <div class="can-edge"></div>
+                        <div class="can-edge-right"></div>
+                        <div class="can-liquid mango">
+                            <div class="can-bubbles">
+                                <div class="can-bubble"></div>
+                                <div class="can-bubble"></div>
+                                <div class="can-bubble"></div>
+                                <div class="can-bubble"></div>
+                                <div class="can-bubble"></div>
+                            </div>
+                        </div>
+                        <div class="can-shine"></div>
+                        <div class="can-curve"></div>
+                        <div class="can-label">
+                            <div class="can-label-brand">HAVEN</div>
+                            <div class="can-label-flavor">MANGO</div>
+                        </div>
+                        <div class="can-bottom"></div>
+                    </div>
+                    <div class="can-shadow"></div>
+                </div>
+                <div class="can-wrapper">
+                    <div class="can">
+                        <div class="can-top"></div>
+                        <div class="can-rim"></div>
+                        <div class="can-edge"></div>
+                        <div class="can-edge-right"></div>
+                        <div class="can-liquid dragon">
+                            <div class="can-bubbles">
+                                <div class="can-bubble"></div>
+                                <div class="can-bubble"></div>
+                                <div class="can-bubble"></div>
+                                <div class="can-bubble"></div>
+                                <div class="can-bubble"></div>
+                            </div>
+                        </div>
+                        <div class="can-shine"></div>
+                        <div class="can-curve"></div>
+                        <div class="can-label">
+                            <div class="can-label-brand">HAVEN</div>
+                            <div class="can-label-flavor">DRAGON FRUIT</div>
+                        </div>
+                        <div class="can-bottom"></div>
+                    </div>
+                    <div class="can-shadow"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section flavors-section" id="flavors" aria-label="Flavors">
+        <div class="section-inner">
+            <div class="gradient-line reveal"></div>
+            <h2 class="section-title reveal">THE FLAVORS.</h2>
+            <p class="section-subtitle reveal">Real fruit paired with green tea. Each flavor built around a distinct fruit character with a noticeable tea presence.</p>
+
+            <div class="flavor-card guava-card reveal">
+                <div class="flavor-card-content">
+                    <span class="flavor-tag">Lead Flavor</span>
+                    <h3 class="flavor-card-title guava">GUAVA</h3>
+                    <p class="flavor-card-desc">Tropical guava with the crisp character of sencha green tea. Our original flavor — smooth, refreshing, and distinctly tea-forward.</p>
+                    <button class="btn-primary early-access-trigger">Get Notified at Launch</button>
+                </div>
+                <div class="flavor-card-visual">
+                    <div class="flavor-glow guava"></div>
+                    <div class="can can-large">
+                        <div class="can-top"></div>
+                        <div class="can-rim"></div>
+                        <div class="can-edge"></div>
+                        <div class="can-edge-right"></div>
+                        <div class="can-liquid guava">
+                            <div class="can-bubbles">
+                                <div class="can-bubble"></div>
+                                <div class="can-bubble"></div>
+                                <div class="can-bubble"></div>
+                                <div class="can-bubble"></div>
+                                <div class="can-bubble"></div>
+                            </div>
+                        </div>
+                        <div class="can-shine"></div>
+                        <div class="can-curve"></div>
+                        <div class="can-label">
+                            <div class="can-label-brand">HAVEN</div>
+                            <div class="can-label-flavor">GUAVA</div>
+                        </div>
+                        <div class="can-bottom"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flavor-card mango-card reveal">
+                <div class="flavor-card-content">
+                    <span class="flavor-tag">In Development</span>
+                    <h3 class="flavor-card-title mango">MANGO</h3>
+                    <p class="flavor-card-desc">Juicy mango with a bright tropical profile. Sweet, round, and designed to pair with the clean energy of green tea extract.</p>
+                    <button class="btn-primary early-access-trigger">Get Notified at Launch</button>
+                </div>
+                <div class="flavor-card-visual">
+                    <div class="flavor-glow mango"></div>
+                    <div class="can can-large">
+                        <div class="can-top"></div>
+                        <div class="can-rim"></div>
+                        <div class="can-edge"></div>
+                        <div class="can-edge-right"></div>
+                        <div class="can-liquid mango">
+                            <div class="can-bubbles">
+                                <div class="can-bubble"></div>
+                                <div class="can-bubble"></div>
+                                <div class="can-bubble"></div>
+                                <div class="can-bubble"></div>
+                                <div class="can-bubble"></div>
+                            </div>
+                        </div>
+                        <div class="can-shine"></div>
+                        <div class="can-curve"></div>
+                        <div class="can-label">
+                            <div class="can-label-brand">HAVEN</div>
+                            <div class="can-label-flavor">MANGO</div>
+                        </div>
+                        <div class="can-bottom"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flavor-card dragon-card reveal">
+                <div class="flavor-card-content">
+                    <span class="flavor-tag">In Development</span>
+                    <h3 class="flavor-card-title dragon">DRAGON FRUIT</h3>
+                    <p class="flavor-card-desc">Light, clean dragon fruit with a subtle tropical finish. A lighter counterpart to the bolder guava and mango flavors.</p>
+                    <button class="btn-primary early-access-trigger">Get Notified at Launch</button>
+                </div>
+                <div class="flavor-card-visual">
+                    <div class="flavor-glow dragon"></div>
+                    <div class="can can-large">
+                        <div class="can-top"></div>
+                        <div class="can-rim"></div>
+                        <div class="can-edge"></div>
+                        <div class="can-edge-right"></div>
+                        <div class="can-liquid dragon">
+                            <div class="can-bubbles">
+                                <div class="can-bubble"></div>
+                                <div class="can-bubble"></div>
+                                <div class="can-bubble"></div>
+                                <div class="can-bubble"></div>
+                                <div class="can-bubble"></div>
+                            </div>
+                        </div>
+                        <div class="can-shine"></div>
+                        <div class="can-curve"></div>
+                        <div class="can-label">
+                            <div class="can-label-brand">HAVEN</div>
+                            <div class="can-label-flavor">DRAGON FRUIT</div>
+                        </div>
+                        <div class="can-bottom"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section taste-section" aria-label="The taste experience">
+        <div class="section-inner">
+            <div class="taste-layout reveal">
+                <div class="taste-visual" aria-hidden="true">
+                    <div class="taste-circle">
+                        <div class="taste-circle-inner"></div>
+                        <svg class="tea-leaf-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M60 20 C40 35, 30 55, 35 80 C40 95, 55 100, 60 100 C65 100, 80 95, 85 80 C90 55, 80 35, 60 20Z" fill="url(#teaGrad)" opacity="0.6"/>
+                            <path d="M60 30 L60 90" stroke="rgba(168,255,62,0.4)" stroke-width="1"/>
+                            <path d="M60 50 C50 45, 45 50, 42 55" stroke="rgba(168,255,62,0.3)" stroke-width="0.8" fill="none"/>
+                            <path d="M60 60 C70 55, 75 60, 78 65" stroke="rgba(168,255,62,0.3)" stroke-width="0.8" fill="none"/>
+                            <path d="M60 70 C50 65, 45 70, 42 75" stroke="rgba(168,255,62,0.3)" stroke-width="0.8" fill="none"/>
+                            <defs>
+                                <linearGradient id="teaGrad" x1="30" y1="20" x2="90" y2="100">
+                                    <stop offset="0%" stop-color="#a8ff3e" stop-opacity="0.3"/>
+                                    <stop offset="100%" stop-color="#00e676" stop-opacity="0.1"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div class="taste-dots">
+                        <span class="taste-dot" style="background: var(--guava-pink)"></span>
+                        <span class="taste-dot" style="background: var(--electric-lime)"></span>
+                        <span class="taste-dot" style="background: var(--mango-orange)"></span>
+                    </div>
+                </div>
+                <div class="taste-text">
+                    <div class="gradient-line"></div>
+                    <h2 class="section-title" style="text-align: left;">THE TASTE.</h2>
+                    <p class="taste-lead">Guava and sencha. That's where it started.</p>
+                    <p>Tropical guava up front — sweet, round, unmistakable. Then the green tea comes through: crisp, slightly vegetal, with a clean finish that lingers just enough to remind you this isn't a typical energy drink.</p>
+                    <p>The tea is intentional. It's not masked or hidden. Early testers said they could <em>"really taste the tea"</em> — and that's exactly the point. We're building around that character, not away from it.</p>
+                    <div class="taste-notes">
+                        <div class="taste-note">
+                            <span class="taste-note-label">Front</span>
+                            <span class="taste-note-value">Tropical guava</span>
+                        </div>
+                        <div class="taste-note">
+                            <span class="taste-note-label">Mid</span>
+                            <span class="taste-note-value">Sencha green tea</span>
+                        </div>
+                        <div class="taste-note">
+                            <span class="taste-note-label">Finish</span>
+                            <span class="taste-note-value">Crisp, clean, slightly dry</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section inside-section" id="inside" aria-label="Ingredients">
+        <div class="section-inner">
+            <div class="gradient-line reveal"></div>
+            <h2 class="section-title reveal">WHAT'S INSIDE.</h2>
+            <p class="section-subtitle reveal">A short ingredient list. Everything has a purpose.</p>
+
+            <div class="inside-grid">
+                <div class="inside-card inside-card-featured reveal">
+                    <div class="inside-card-icon tea">
+                        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                            <path d="M10 28 C10 28 10 16 18 10 C26 16 26 28 26 28" stroke="#a8ff3e" stroke-width="2" fill="none"/>
+                            <path d="M18 10 L18 28" stroke="#a8ff3e" stroke-width="1.5"/>
+                            <path d="M14 18 C14 18 16 16 18 18 C20 20 22 18 22 18" stroke="#a8ff3e" stroke-width="1.5" fill="none"/>
+                        </svg>
+                    </div>
+                    <span class="inside-card-badge">Primary Energy Source</span>
+                    <h3>Green Tea Extract</h3>
+                    <p>The source of our caffeine. We use a conventional green tea extract that delivers energy with the character of real tea. The natural bitterness is part of the profile — we're working to balance it without losing the tea identity.</p>
+                    <span class="highlight">~80 MG CAFFEINE / 12 FL OZ</span>
+                    <span class="note">Development target. Final caffeine content will be verified after formulation is complete.</span>
+                </div>
+
+                <div class="inside-card reveal">
+                    <div class="inside-card-icon coconut">
+                        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                            <circle cx="18" cy="18" r="14" stroke="#8bc34a" stroke-width="2" fill="none"/>
+                            <circle cx="18" cy="18" r="8" fill="rgba(139, 195, 74, 0.2)"/>
+                            <circle cx="14" cy="15" r="2" fill="#8bc34a"/>
+                            <circle cx="22" cy="15" r="2" fill="#8bc34a"/>
+                            <circle cx="18" cy="21" r="2" fill="#8bc34a"/>
+                        </svg>
+                    </div>
+                    <h3>Coconut Water</h3>
+                    <p>Coconut water naturally contains electrolytes including potassium and magnesium. It adds a subtle sweetness and body without relying on artificial ingredients.</p>
+                </div>
+
+                <div class="inside-card reveal">
+                    <div class="inside-card-icon fruit">
+                        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                            <circle cx="18" cy="20" r="10" fill="rgba(255, 77, 141, 0.2)" stroke="#ff4d8d" stroke-width="2"/>
+                            <path d="M18 10 C18 10 20 6 22 8" stroke="#ff4d8d" stroke-width="2" fill="none"/>
+                            <path d="M16 8 C16 8 14 5 18 4 C22 5 20 8 20 8" stroke="#4caf50" stroke-width="1.5" fill="rgba(76, 175, 80, 0.2)"/>
+                        </svg>
+                    </div>
+                    <h3>Real Fruit</h3>
+                    <p>Guava, mango, or dragon fruit depending on the flavor. Fruit provides the primary flavor character, natural sweetness, color, and naturally occurring vitamins and minerals.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section stats-section" aria-label="Product information">
+        <div class="section-inner">
+            <div class="gradient-line reveal"></div>
+            <h2 class="section-title reveal">PRODUCT DETAILS.</h2>
+
+            <div class="stats-container reveal">
+                <div class="stat-item">
+                    <div class="stat-number">12</div>
+                    <div class="stat-unit">FL OZ</div>
+                    <div class="stat-label">Per Can</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">~80</div>
+                    <div class="stat-unit">MG</div>
+                    <div class="stat-label">Target Caffeine</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">3</div>
+                    <div class="stat-unit">FLAVORS</div>
+                    <div class="stat-label">In Development</div>
+                </div>
+            </div>
+            <p class="stats-note reveal">Caffeine amount is a development target. Final content will be verified after the formulation is complete. Full nutrition facts will be published prior to launch.</p>
+
+            <div class="product-info-block reveal">
+                <h3 class="product-info-heading">ELECTROLYTES FROM COCONUT WATER</h3>
+                <p class="product-info-desc">Coconut water naturally provides electrolytes including potassium and magnesium.</p>
+            </div>
+
+            <div class="product-info-block reveal">
+                <h3 class="product-info-heading">NATURALLY OCCURRING NUTRIENTS FROM FRUIT</h3>
+                <p class="product-info-desc">Each flavor provides naturally occurring vitamins and minerals from its fruit ingredients. These are not added — they come from the fruit itself.</p>
+
+                <div class="fruit-nutrients-grid">
+                    <div class="fruit-nutrient-card guava-nutrient">
+                        <h4>GUAVA</h4>
+                        <p class="nutrient-lead">Rich in vitamin C, with naturally occurring folate, vitamin A, and potassium.</p>
+                        <ul class="nutrient-list">
+                            <li>Vitamin C — especially abundant in guava</li>
+                            <li>Vitamin A</li>
+                            <li>Folate (B9)</li>
+                            <li>Vitamin B6</li>
+                            <li>Vitamin E</li>
+                            <li>Vitamin K</li>
+                            <li>Potassium</li>
+                            <li>Magnesium</li>
+                        </ul>
+                    </div>
+
+                    <div class="fruit-nutrient-card mango-nutrient">
+                        <h4>MANGO</h4>
+                        <p class="nutrient-lead">A source of vitamin C and vitamin A, with naturally occurring folate and vitamin B6.</p>
+                        <ul class="nutrient-list">
+                            <li>Vitamin C</li>
+                            <li>Vitamin A (largely from carotenoids such as beta-carotene)</li>
+                            <li>Folate (B9)</li>
+                            <li>Vitamin B6</li>
+                            <li>Vitamin E</li>
+                            <li>Vitamin K</li>
+                            <li>Potassium</li>
+                            <li>Copper</li>
+                        </ul>
+                    </div>
+
+                    <div class="fruit-nutrient-card dragon-nutrient">
+                        <h4>DRAGON FRUIT</h4>
+                        <p class="nutrient-lead">A source of vitamin C with naturally occurring magnesium, potassium, and other micronutrients.</p>
+                        <ul class="nutrient-list">
+                            <li>Vitamin C</li>
+                            <li>Vitamin B1 (thiamin)</li>
+                            <li>Vitamin B2 (riboflavin)</li>
+                            <li>Vitamin B3 (niacin)</li>
+                            <li>Vitamin B6</li>
+                            <li>Folate</li>
+                            <li>Vitamin K</li>
+                            <li>Magnesium</li>
+                            <li>Potassium</li>
+                            <li>Copper</li>
+                            <li>Iron</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section story-section" id="story" aria-label="Our story">
+        <div class="section-inner">
+            <div class="gradient-line reveal"></div>
+            <h2 class="section-title reveal">HOW WE GOT HERE.</h2>
+            <div class="story-content reveal">
+                <p class="story-lead">Haven started with a simple experiment: guava juice mixed with Rishi organic sencha. No sweetener. Just tea and fruit.</p>
+                <p>It tasted like a bottled iced tea with tropical fruit — and the tea was front and center. We bottled four prototype bottles and sold them locally. The feedback was direct: <em>"can really taste the tea."</em></p>
+                <p>That told us something. Most energy drinks mask their caffeine source. We wanted the tea to be the point. So we started building a formal formulation around that idea — using green tea extract for consistent caffeine, real fruit for flavor, and coconut water for natural electrolytes.</p>
+                <p>We're still developing. The green tea extract we're working with has natural bitterness that needs to be balanced without losing the tea character. Our ingredient supplier's R&D team has been straightforward about the challenge. We'd rather be honest about the process than pretend it's simple.</p>
+                <p>Haven isn't launched yet. But we're building it intentionally — flavor first, real ingredients, transparent about where we are.</p>
+
+                <div class="story-timeline">
+                    <div class="story-timeline-item">
+                        <div class="story-timeline-marker"></div>
+                        <div class="story-timeline-content">
+                            <span class="story-timeline-label">Prototype</span>
+                            <p>Guava juice + Rishi sencha. No sweetener. Four bottles sold locally.</p>
+                        </div>
+                    </div>
+                    <div class="story-timeline-item">
+                        <div class="story-timeline-marker"></div>
+                        <div class="story-timeline-content">
+                            <span class="story-timeline-label">Feedback</span>
+                            <p>"Can really taste the tea." The tea character is the point — not a bug.</p>
+                        </div>
+                    </div>
+                    <div class="story-timeline-item">
+                        <div class="story-timeline-marker story-timeline-marker-active"></div>
+                        <div class="story-timeline-content">
+                            <span class="story-timeline-label">Now</span>
+                            <p>Formal formulation with green tea extract. Balancing caffeine targets with natural bitterness.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="story-pillars">
+                    <span class="story-pill">Tea-Derived Caffeine</span>
+                    <span class="story-pill">Real Fruit</span>
+                    <span class="story-pill">Coconut Water</span>
+                    <span class="story-pill">Simple Ingredients</span>
+                    <span class="story-pill">Flavor First</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section transparency-section" aria-label="Quality and transparency">
+        <div class="section-inner">
+            <div class="gradient-line reveal"></div>
+            <h2 class="section-title reveal">QUALITY & TRANSPARENCY.</h2>
+            <div class="transparency-content reveal">
+                <p>We believe you should know what's in your drink. As Haven moves toward launch, we'll publish formulation details, ingredient sourcing information, and testing documentation.</p>
+                <div class="transparency-grid">
+                    <div class="transparency-item">
+                        <div class="transparency-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                <path d="M9 12l2 2 4-4"/>
+                                <circle cx="12" cy="12" r="10"/>
+                            </svg>
+                        </div>
+                        <h4>Ingredient COA</h4>
+                        <p>We've received certificates of analysis from our ingredient suppliers. These will be made available as we finalize the formulation.</p>
+                    </div>
+                    <div class="transparency-item">
+                        <div class="transparency-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                <path d="M12 6v6l4 2"/>
+                                <circle cx="12" cy="12" r="10"/>
+                            </svg>
+                        </div>
+                        <h4>Formulation Status</h4>
+                        <p>Currently in active development. Caffeine targets and ingredient ratios are being finalized with our supplier's R&D team.</p>
+                    </div>
+                    <div class="transparency-item">
+                        <div class="transparency-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                <path d="M4 4h16v16H4z"/>
+                                <path d="M4 8h16M8 4v16"/>
+                            </svg>
+                        </div>
+                        <h4>Nutrition Facts</h4>
+                        <p>Full nutrition panel will be published once the final formulation is verified and tested. We won't publish numbers we can't stand behind.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section faq-section" id="faq" aria-label="Frequently asked questions">
+        <div class="section-inner">
+            <div class="gradient-line reveal"></div>
+            <h2 class="section-title reveal">QUESTIONS.</h2>
+            <p class="section-subtitle reveal">Straight answers about where we are and what we're building.</p>
+
+            <div class="faq-container">
+                <div class="faq-item" id="faq-item-0">
+                    <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-0" id="faq-question-0">
+                        <h4>What is Haven?</h4>
+                        <div class="faq-toggle" aria-hidden="true">
+                            <svg viewBox="0 0 14 14" fill="none" stroke-width="2" stroke-linecap="round">
+                                <path d="M3 5 L7 9 L11 5"/>
+                            </svg>
+                        </div>
+                    </button>
+                    <div class="faq-answer" id="faq-answer-0" role="region" aria-labelledby="faq-question-0">
+                        <div class="faq-answer-inner">Haven is a fruit energy beverage made with green tea extract, real fruit, and coconut water. We're building a tea-powered alternative to the overly artificial energy drinks on the market — something that tastes genuinely good while providing real energy from tea-derived caffeine.</div>
+                    </div>
+                </div>
+
+                <div class="faq-item" id="faq-item-1">
+                    <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-1" id="faq-question-1">
+                        <h4>What flavors are you developing?</h4>
+                        <div class="faq-toggle" aria-hidden="true">
+                            <svg viewBox="0 0 14 14" fill="none" stroke-width="2" stroke-linecap="round">
+                                <path d="M3 5 L7 9 L11 5"/>
+                            </svg>
+                        </div>
+                    </button>
+                    <div class="faq-answer" id="faq-answer-1" role="region" aria-labelledby="faq-question-1">
+                        <div class="faq-answer-inner">We're developing three flavors: Guava, Mango, and Dragon Fruit. Each is built around real fruit character with green tea extract as the caffeine source. The tea presence is intentional — it's part of what makes Haven different.</div>
+                    </div>
+                </div>
+
+                <div class="faq-item" id="faq-item-2">
+                    <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-2" id="faq-question-2">
+                        <h4>How much caffeine does Haven contain?</h4>
+                        <div class="faq-toggle" aria-hidden="true">
+                            <svg viewBox="0 0 14 14" fill="none" stroke-width="2" stroke-linecap="round">
+                                <path d="M3 5 L7 9 L11 5"/>
+                            </svg>
+                        </div>
+                    </button>
+                    <div class="faq-answer" id="faq-answer-2" role="region" aria-labelledby="faq-question-2">
+                        <div class="faq-answer-inner">Our development target is 80mg of caffeine per 12 fl oz can, sourced from green tea extract. This is a target and will be verified once the final formulation is complete. We're working with our ingredient supplier to balance caffeine levels with the natural bitterness of tea extract.</div>
+                    </div>
+                </div>
+
+                <div class="faq-item" id="faq-item-3">
+                    <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-3" id="faq-question-3">
+                        <h4>What makes Haven different from other energy drinks?</h4>
+                        <div class="faq-toggle" aria-hidden="true">
+                            <svg viewBox="0 0 14 14" fill="none" stroke-width="2" stroke-linecap="round">
+                                <path d="M3 5 L7 9 L11 5"/>
+                            </svg>
+                        </div>
+                    </button>
+                    <div class="faq-answer" id="faq-answer-3" role="region" aria-labelledby="faq-question-3">
+                        <div class="faq-answer-inner">Three things: tea-derived caffeine instead of synthetic, real fruit for flavor and character, and coconut water for natural electrolytes. We're focused on making something that tastes like a quality iced tea with fruit — not like a chemical energy drink. The tea flavor is intentional and noticeable.</div>
+                    </div>
+                </div>
+
+                <div class="faq-item" id="faq-item-4">
+                    <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-4" id="faq-question-4">
+                        <h4>Is Haven available to buy yet?</h4>
+                        <div class="faq-toggle" aria-hidden="true">
+                            <svg viewBox="0 0 14 14" fill="none" stroke-width="2" stroke-linecap="round">
+                                <path d="M3 5 L7 9 L11 5"/>
+                            </svg>
+                        </div>
+                    </button>
+                    <div class="faq-answer" id="faq-answer-4" role="region" aria-labelledby="faq-question-4">
+                        <div class="faq-answer-inner">Not yet. We've been developing Haven through small pilot batches and gathering real feedback. Early testers noted they could 'really taste the tea' — which told us we're on the right track. We're now working on the formal formulation and plan to announce launch details soon. Join our list to be first to know.</div>
+                    </div>
+                </div>
+
+                <div class="faq-item" id="faq-item-5">
+                    <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-5" id="faq-question-5">
+                        <h4>What ingredients are in Haven?</h4>
+                        <div class="faq-toggle" aria-hidden="true">
+                            <svg viewBox="0 0 14 14" fill="none" stroke-width="2" stroke-linecap="round">
+                                <path d="M3 5 L7 9 L11 5"/>
+                            </svg>
+                        </div>
+                    </button>
+                    <div class="faq-answer" id="faq-answer-5" role="region" aria-labelledby="faq-question-5">
+                        <div class="faq-answer-inner">The formulation includes fruit (guava, mango, or dragon fruit depending on flavor), coconut water, green tea extract (for caffeine), and natural flavors. We're keeping the ingredient list simple and intentional. Full ingredient and nutrition details will be published once the final formulation is verified.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section email-section" aria-label="Join the launch list">
+        <div class="section-inner">
+            <div class="email-content reveal">
+                <h2>BE FIRST WHEN WE LAUNCH.</h2>
+                <p>We'll send updates on flavors, formulation progress, and when Haven becomes available. No spam — just the important stuff.</p>
+                <button class="btn-primary" id="joinListBtn">JOIN THE LIST</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="final-cta">
+        <div class="final-cta-bg" aria-hidden="true">
+            <div class="final-cta-glow final-cta-glow-1"></div>
+            <div class="final-cta-glow final-cta-glow-2"></div>
+        </div>
+        <div class="final-cta-content reveal">
+            <h2>REAL TEA. REAL FRUIT.<br>ENERGY FOR YOUR DAY.</h2>
+            <p>Three flavors in development. One idea: make an energy drink that actually tastes like something you'd want to finish.</p>
+            <div class="final-cta-buttons">
+                <button class="btn-primary btn-large early-access-trigger">GET EARLY ACCESS</button>
+                <a href="#flavors" class="btn-secondary">SEE THE FLAVORS</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" role="contentinfo">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <div class="footer-logo">HAVEN</div>
+                <p class="footer-tagline">Tea-powered fruit energy.</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-col">
+                    <h4>Navigate</h4>
+                    <a href="#home">Home</a>
+                    <a href="#flavors">Flavors</a>
+                    <a href="#inside">Ingredients</a>
+                    <a href="#story">Our Story</a>
+                    <a href="#faq">FAQ</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Get Involved</h4>
+                    <button class="footer-link-btn" id="joinListBtnFooter">Join the List</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Haven. All rights reserved. Product in development — not yet available for purchase.</p>
+        </div>
+    </footer>
+
+    <div class="modal-overlay" id="emailModal" role="dialog" aria-modal="true" aria-label="Join the Haven list">
+        <div class="modal">
+            <button class="modal-close" id="closeEmailModal" aria-label="Close dialog">&times;</button>
+            <div id="emailForm">
+                <h3>Join the Haven List</h3>
+                <p>Be the first to know when we launch. We'll share updates on flavors, formulation, and availability.</p>
+                <form id="emailFormElement">
+                    <label for="email-input" class="sr-only">Email address</label>
+                    <input id="email-input" type="email" class="modal-input" placeholder="Enter your email" required autocomplete="email">
+                    <button type="submit" class="modal-submit">JOIN THE LIST</button>
+                </form>
+            </div>
+            <div class="modal-success" id="emailSuccess" style="display: none;">
+                <h3>YOU'RE ON THE LIST.</h3>
+                <p>WELCOME TO HAVEN.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="earlyAccessModal" role="dialog" aria-modal="true" aria-label="Get early access">
+        <div class="modal">
+            <button class="modal-close" id="closeEarlyAccessModal" aria-label="Close dialog">&times;</button>
+            <h3>Get Early Access</h3>
+            <p>Haven is currently in development and not yet available for purchase. Join our list to be notified when we launch and get early access to the first batches.</p>
+            <button class="modal-submit" id="earlyAccessToList">JOIN THE LIST</button>
+        </div>
+    </div>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <svg viewBox="0 0 20 20" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M5 12 L10 7 L15 12"/>
+        </svg>
+    </button>
+
+    <script>
+        // State
+        let mobileMenuOpen = false;
+        let emailModalOpen = false;
+        let earlyAccessModalOpen = false;
+        let emailSubmitted = false;
+        let activeFaq = null;
+
+        // Elements
+        const navbar = document.getElementById('navbar');
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const scrollProgress = document.getElementById('scrollProgress');
+        const backToTop = document.getElementById('backToTop');
+        const emailModal = document.getElementById('emailModal');
+        const earlyAccessModal = document.getElementById('earlyAccessModal');
+        const emailForm = document.getElementById('emailForm');
+        const emailSuccess = document.getElementById('emailSuccess');
+        const emailInput = document.getElementById('email-input');
+
+        // Scroll handler
+        function handleScroll() {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = totalHeight > 0 ? (window.scrollY / totalHeight) * 100 : 0;
+            scrollProgress.style.width = progress + '%';
+            scrollProgress.setAttribute('aria-valuenow', Math.round(progress));
+
+            if (window.scrollY > 500) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+
+            const sections = document.querySelectorAll('.reveal');
+            sections.forEach(section => {
+                const rect = section.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.85) {
+                    section.classList.add('visible');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        window.addEventListener('load', handleScroll);
+
+        // Mobile menu
+        function closeMobileMenu() {
+            mobileMenuOpen = false;
+            hamburger.classList.remove('active');
+            mobileMenu.classList.remove('active');
+            hamburger.setAttribute('aria-expanded', 'false');
+            hamburger.setAttribute('aria-label', 'Open menu');
+            document.body.style.overflow = '';
+        }
+
+        function openMobileMenu() {
+            mobileMenuOpen = true;
+            hamburger.classList.add('active');
+            mobileMenu.classList.add('active');
+            hamburger.setAttribute('aria-expanded', 'true');
+            hamburger.setAttribute('aria-label', 'Close menu');
+            document.body.style.overflow = 'hidden';
+        }
+
+        hamburger.addEventListener('click', () => {
+            if (mobileMenuOpen) {
+                closeMobileMenu();
+            } else {
+                openMobileMenu();
+            }
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', closeMobileMenu);
+        });
+
+        // Escape key
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (mobileMenuOpen) closeMobileMenu();
+                if (emailModalOpen) closeEmailModal();
+                if (earlyAccessModalOpen) closeEarlyAccessModal();
+            }
+        });
+
+        // Back to top
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Email modal
+        function openEmailModal() {
+            earlyAccessModalOpen = false;
+            earlyAccessModal.classList.remove('active');
+            emailModalOpen = true;
+            emailModal.classList.add('active');
+            emailSubmitted = false;
+            emailForm.style.display = 'block';
+            emailSuccess.style.display = 'none';
+            emailInput.value = '';
+        }
+
+        function closeEmailModal() {
+            emailModalOpen = false;
+            emailModal.classList.remove('active');
+        }
+
+        document.getElementById('joinListBtn').addEventListener('click', openEmailModal);
+        document.getElementById('joinListBtnFooter').addEventListener('click', openEmailModal);
+        document.getElementById('closeEmailModal').addEventListener('click', closeEmailModal);
+        emailModal.addEventListener('click', (e) => {
+            if (e.target === emailModal) closeEmailModal();
+        });
+
+        document.getElementById('emailFormElement').addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (emailInput.value && emailInput.value.includes('@')) {
+                emailSubmitted = true;
+                emailForm.style.display = 'none';
+                emailSuccess.style.display = 'block';
+                setTimeout(() => {
+                    closeEmailModal();
+                    emailSubmitted = false;
+                }, 3000);
+            }
+        });
+
+        // Early access modal
+        function openEarlyAccessModal() {
+            earlyAccessModalOpen = true;
+            earlyAccessModal.classList.add('active');
+        }
+
+        function closeEarlyAccessModal() {
+            earlyAccessModalOpen = false;
+            earlyAccessModal.classList.remove('active');
+        }
+
+        document.getElementById('earlyAccessBtn').addEventListener('click', openEarlyAccessModal);
+        document.getElementById('earlyAccessBtnMobile').addEventListener('click', () => {
+            closeMobileMenu();
+            openEarlyAccessModal();
+        });
+        document.getElementById('earlyAccessBtnHero').addEventListener('click', openEarlyAccessModal);
+        document.getElementById('closeEarlyAccessModal').addEventListener('click', closeEarlyAccessModal);
+        earlyAccessModal.addEventListener('click', (e) => {
+            if (e.target === earlyAccessModal) closeEarlyAccessModal();
+        });
+
+        document.getElementById('earlyAccessToList').addEventListener('click', () => {
+            closeEarlyAccessModal();
+            openEmailModal();
+        });
+
+        document.querySelectorAll('.early-access-trigger').forEach(btn => {
+            btn.addEventListener('click', openEarlyAccessModal);
+        });
+
+        // FAQ accordion
+        document.querySelectorAll('.faq-question').forEach((question, index) => {
+            question.addEventListener('click', () => {
+                const faqItem = question.parentElement;
+
+                if (activeFaq === index) {
+                    faqItem.classList.remove('active');
+                    question.setAttribute('aria-expanded', 'false');
+                    activeFaq = null;
+                } else {
+                    document.querySelectorAll('.faq-item').forEach(item => {
+                        item.classList.remove('active');
+                        item.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+                    });
+                    faqItem.classList.add('active');
+                    question.setAttribute('aria-expanded', 'true');
+                    activeFaq = index;
+
+                    setTimeout(() => {
+                        const element = document.getElementById('faq-item-' + index);
+                        if (element) {
+                            const navHeight = 80;
+                            const elementPosition = element.getBoundingClientRect().top;
+                            const offsetPosition = elementPosition + window.pageYOffset - navHeight;
+                            window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+                        }
+                    }, 400);
+                }
+            });
+
+            question.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    question.click();
+                }
+            });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    e.preventDefault();
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

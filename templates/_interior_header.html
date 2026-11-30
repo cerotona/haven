@@ -1,0 +1,11 @@
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="{{ url_for('home') }}">HA<span>V</span>EN</a>
+    <nav class="subnav" aria-label="Primary">
+      {% for endpoint, label in [('home', 'Home'), ('about', 'About Me'), ('contact', 'Contact'), ('donate', 'Donate')] %}
+      <a href="{{ url_for(endpoint) }}"{% if request.endpoint == endpoint %} aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+</header>

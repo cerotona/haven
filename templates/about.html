@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Me — HAVEN</title>
+  <meta name="description" content="Read the founder’s story behind HAVEN, from an early guava and green tea prototype to a vision for personalized beverages.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#10131c;--muted:#626773;--cream:#fff9ef;--pink:#ff578c;--orange:#ff9b3d;--lime:#c8f45d;--line:rgba(16,19,28,.13)}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif;line-height:1.65}a{color:inherit;text-decoration:none}.wrap{width:min(1050px,calc(100% - 40px));margin:auto}.nav{padding:22px 0;border-bottom:1px solid var(--line)}.nav-inner{display:flex;justify-content:space-between;align-items:center}.logo{font:700 1.45rem 'Space Grotesk';letter-spacing:.16em}.logo span{color:var(--pink)}.back{font-weight:700;font-size:.9rem}.back:hover{color:var(--pink)}.hero{padding:120px 0 95px;background:radial-gradient(circle at 85% 20%,#ffd86d 0,transparent 27%),radial-gradient(circle at 10% 70%,#ffadc7 0,transparent 27%)}.eyebrow{color:var(--pink);text-transform:uppercase;letter-spacing:.16em;font-size:.75rem;font-weight:700}.hero h1{font:700 clamp(3.5rem,9vw,7.8rem) 'Space Grotesk';letter-spacing:-.08em;line-height:.93;max-width:850px;margin:18px 0}.hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--pink),var(--orange),#9ad640);-webkit-background-clip:text;color:transparent}.hero p{max-width:650px;color:var(--muted);font-size:1.18rem}.content{padding:90px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}.grid h2{font:700 clamp(2.3rem,5vw,4.4rem) 'Space Grotesk';letter-spacing:-.07em;line-height:1;margin:0 0 22px}.grid p{color:var(--muted);font-size:1.05rem}.note{padding:32px;border-radius:25px;background:var(--ink);color:white}.note h3{font:700 2rem 'Space Grotesk';margin:0 0 16px}.note p{color:#c1c5cf}.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:60px}.pillar{padding:25px;border-radius:22px;min-height:230px}.pillar:nth-child(1){background:var(--lime)}.pillar:nth-child(2){background:var(--orange)}.pillar:nth-child(3){background:#c5ddff}.pillar strong{font:700 1.35rem 'Space Grotesk';display:block;margin:40px 0 8px}.footer{padding:35px 0;background:var(--ink);color:white;font-size:.85rem}.footer p{color:#b9bdc7}.footer a:hover{color:var(--pink)}:focus-visible{outline:3px solid var(--pink);outline-offset:3px}@media(max-width:760px){.wrap{width:min(100% - 30px,600px)}.hero{padding:85px 0 65px}.grid,.pillars{grid-template-columns:1fr;gap:30px}.content{padding:65px 0}}
+    .founder-story {
+      display: grid;
+      gap: 2.5rem;
+    }
+    .grid .founder-story h2, .grid .note h2 {
+      font-size: clamp(1.65rem, 3.4vw, 2.75rem);
+      letter-spacing: -.035em;
+      line-height: 1.12;
+      margin-bottom: .75rem;
+    }
+    .founder-story p + p {
+      margin-top: .85rem;
+    }
+  </style>
+  <link rel="stylesheet" href="{{ url_for('static', filename='site.css') }}">
+</head>
+<body>
+  {% include '_interior_header.html' %}
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">About the Founder</div>
+        <h1>Why I’m building <em>HAVEN.</em></h1>
+        <p>HAVEN started with guava juice and sencha. I wanted to make an alternative to conventional energy drinks that brought tropical fruit, tea-derived energy, and hydration together in one drink.</p>
+      </div>
+    </section>
+    <section class="content">
+      <div class="wrap grid">
+        <article class="founder-story" aria-label="Founder’s story">
+          <section>
+            <h2>Why brain health matters to me</h2>
+            <p>Both of my grandmothers live with dementia and other health issues. Seeing what they’ve gone through made brain health personal for me. I wanted to find a way to bring more attention to brain health through products like HAVEN.</p>
+            <p>That mission made me think more carefully about what goes into the drink. I’m developing the recipe with fruit juice concentrate for flavor and natural vitamins and minerals, green tea extract for caffeine, and coconut water for electrolytes.</p>
+          </section>
+          <section>
+            <h2>Building HAVEN from the ground up</h2>
+            <p>I’ve been building HAVEN on a limited budget. I’ve developed prototypes, tested ingredients, researched production costs, and reached out to suppliers, beverage formulators, and manufacturers myself. Working through questions about funding, food safety, and production has taught me how much goes into getting a drink from a first batch to a shelf.</p>
+          </section>
+          <section>
+            <h2>What I want to build next</h2>
+            <p>My long-term goal is to let people customize their drinks by choosing flavors, nutrition options, and caffeine levels that fit their preferences and needs. I want that choice to be accessible to everyday customers.</p>
+            <p>As HAVEN grows, I’d also like to contribute to organizations researching brain deterioration and neurodegenerative diseases.</p>
+          </section>
+        </article>
+        <aside class="note dark" aria-labelledby="haven-status">
+          <h2 id="haven-status">Where HAVEN stands today</h2>
+          <p>I’m developing the formula and exploring Guava, Mango, and Dragon Fruit. Final nutrition details will come once the recipe is verified.</p>
+          <p><a class="text-link" href="/#flavors">Explore the flavors</a></p>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap"><a class="logo" href="/">HA<span>V</span>EN</a><p>Made with intention. Still being built.</p></div></footer>
+</body>
+</html>

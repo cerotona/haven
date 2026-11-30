@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Donate — HAVEN</title>
+  <meta name="description" content="Support the development of HAVEN, from refining the recipe to preparing for production.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #10131c;
+      --muted: #555b68;
+      --cream: #fff9ef;
+      --paper: #fffdf8;
+      --pink: #ff578c;
+      --line: rgba(16, 19, 28, .15);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font: 1rem/1.6 'DM Sans', sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; line-height: 1.1; }
+    .wrap { width: min(1050px, calc(100% - 32px)); margin-inline: auto; }
+    .nav { padding: 1rem 0; border-bottom: 1px solid var(--line); }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font: 700 1.45rem 'Space Grotesk', sans-serif; letter-spacing: .16em; }
+    .logo span { color: var(--pink); }
+    .donate-hero {
+      padding: clamp(3rem, 8vw, 7rem) 0 clamp(2.75rem, 6vw, 4.5rem);
+      background: radial-gradient(ellipse at 85% 10%, #ffdc81, transparent 56%),
+                  radial-gradient(ellipse at 5% 90%, #ffc3d4, transparent 45%);
+    }
+    .donate-hero h1 {
+      margin: 0;
+      font-size: clamp(3rem, 9vw, 6.5rem);
+      letter-spacing: -.07em;
+    }
+    .donate-hero p { max-width: 58ch; margin: 1rem 0 0; font-size: 1.125rem; }
+    .checkout-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin-top: 1.5rem;
+      padding: .7rem 1.2rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: white;
+      font-weight: 700;
+    }
+    .checkout-link:hover { background: #303641; }
+    .donate-hero .checkout-status { font-size: 1rem; font-weight: 600; }
+    .funding { padding-block: clamp(2.5rem, 7vw, 5rem); }
+    .funding h2 { margin-top: 0; font-size: clamp(1.8rem, 4vw, 2.75rem); }
+    .funding ul {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+      gap: .9rem;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+    .funding li { padding: 1.25rem; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); }
+    .funding h3 { margin: 0 0 .5rem; font-size: 1.25rem; }
+    .funding p { margin: 0; color: var(--muted); }
+    .footer { padding: 2rem 0; background: var(--ink); color: white; }
+    @media (max-width: 480px) {
+      .nav .subnav { column-gap: .6rem; font-size: .875rem; }
+    }
+  </style>
+  <link rel="stylesheet" href="{{ url_for('static', filename='site.css') }}">
+</head>
+<body>
+  {% include '_interior_header.html' %}
+  <main id="main" tabindex="-1">
+    <section class="donate-hero">
+      <div class="wrap">
+        <h1>Support HAVEN</h1>
+        <p>Contributions will go toward developing HAVEN’s tropical fruit drink. Your support helps cover the work of refining the recipe, testing samples, and preparing for production.</p>
+        {% if fundraiser_url %}
+        <a class="checkout-link" href="{{ fundraiser_url }}">Donate on GoFundMe</a>
+        {% else %}
+        <p class="checkout-status">Contributions will open when our GoFundMe fundraiser launches.</p>
+        {% endif %}
+      </div>
+    </section>
+    <section class="wrap funding" aria-labelledby="funding-title">
+      <h2 id="funding-title">Where your contribution goes</h2>
+      <ul role="list">
+        <li><h3>Recipe development</h3><p>Source ingredients and refine the balance of fruit, green tea, and coconut water.</p></li>
+        <li><h3>Samples and testing</h3><p>Make pilot batches and evaluate taste, consistency, and food safety.</p></li>
+        <li><h3>Production prep</h3><p>Work with formulators and manufacturing partners on what it takes to produce HAVEN at scale.</p></li>
+      </ul>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap"><a class="logo" href="{{ url_for('home') }}">HA<span>V</span>EN</a></div></footer>
+</body>
+</html>
