@@ -72,6 +72,52 @@ class StaticBuildTest(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     build_site(Path(directory), base_path)
 
+    def test_pages_release_contract(self):
+        project_root = Path(__file__).resolve().parents[1]
+        workflow_path = project_root / ".github" / "workflows" / "pages.yml"
+        self.assertTrue(workflow_path.is_file(), "Pages workflow must exist")
+
+        workflow = workflow_path.read_text(encoding="utf-8")
+        required_workflow_fragments = (
+            "actions/checkout@v7",
+            "actions/setup-python@v7",
+            "cache: pip",
+            "python -m unittest discover -s tests -v",
+            "python build_static.py --output dist --base-path /haven",
+            "actions/configure-pages@v6",
+            "actions/upload-pages-artifact@v5",
+            "path: dist",
+            "actions/deploy-pages@v5",
+            "contents: read",
+            "pages: write",
+            "id-token: write",
+            "cancel-in-progress: false",
+        )
+        for fragment in required_workflow_fragments:
+            with self.subTest(fragment=fragment):
+                self.assertIn(fragment, workflow)
+
+        test_position = workflow.index("python -m unittest discover -s tests -v")
+        build_position = workflow.index("python build_static.py --output dist --base-path /haven")
+        upload_position = workflow.index("actions/upload-pages-artifact@v5")
+        deploy_position = workflow.index("actions/deploy-pages@v5")
+        self.assertLess(test_position, build_position)
+        self.assertLess(build_position, upload_position)
+        self.assertLess(upload_position, deploy_position)
+
+        readme = (project_root / "README.md").read_text(encoding="utf-8")
+        required_readme_fragments = (
+            "https://cerotona.github.io/haven/",
+            "python build_static.py --output dist --base-path /haven",
+            "Formspree",
+            "Brevo",
+            "git revert",
+            "93b9728",
+        )
+        for fragment in required_readme_fragments:
+            with self.subTest(fragment=fragment):
+                self.assertIn(fragment, readme)
+
 
 if __name__ == "__main__":
     unittest.main()
