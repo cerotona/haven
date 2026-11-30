@@ -58,6 +58,10 @@ def create_app() -> Flask:
     def donate():
         return render_template("donate.html", fundraiser_url=fundraiser_url)
 
+    @app.get("/privacy")
+    def privacy():
+        return render_template("privacy.html")
+
     return app
 
 

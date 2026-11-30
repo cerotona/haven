@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — HAVEN</title>
+  <meta name="description" content="Learn what information HAVEN collects through its contact and launch-list forms and how that information is used.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#10131c;--muted:#5f6471;--cream:#fff9ef;--paper:#fffdf8;--pink:#ff578c;--orange:#ff9b3d;--line:rgba(16,19,28,.13)}
+    *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:1rem/1.7 'DM Sans',sans-serif}a{color:inherit}.wrap{width:min(920px,calc(100% - 40px));margin:auto}.nav{padding:22px 0;border-bottom:1px solid var(--line)}.nav-inner{display:flex;justify-content:space-between;align-items:center}.logo{font:700 1.45rem 'Space Grotesk';letter-spacing:.16em;text-decoration:none}.logo span{color:var(--pink)}.privacy-hero{padding:clamp(4rem,9vw,7rem) 0 3rem;background:radial-gradient(circle at 85% 20%,#ffd86d 0,transparent 30%),radial-gradient(circle at 8% 80%,#ffadc7 0,transparent 30%)}.privacy-hero h1{font:700 clamp(3.25rem,9vw,6.5rem)/.98 'Space Grotesk';letter-spacing:-.07em;margin:0}.privacy-hero p{max-width:62ch;color:var(--muted);font-size:1.1rem}.policy{padding:clamp(3rem,7vw,5rem) 0}.policy section{padding:1.5rem 0;border-top:1px solid var(--line)}.policy section:last-child{border-bottom:1px solid var(--line)}.policy h2{font:700 clamp(1.5rem,4vw,2.25rem)/1.15 'Space Grotesk';margin:0 0 .7rem}.policy p,.policy li{color:var(--muted)}.policy a{font-weight:700;text-underline-offset:.2em}.policy .updated{color:var(--ink);font-weight:700}.footer{padding:2.2rem 0;background:var(--ink);color:white}.footer a{color:#d0d3dd}.footer-links{display:flex;gap:1.25rem;flex-wrap:wrap;margin-top:.8rem}@media(max-width:600px){.wrap{width:min(100% - 30px,600px)}}
+  </style>
+  <link rel="stylesheet" href="{{ url_for('static', filename='site.css') }}">
+</head>
+<body>
+  {% include '_interior_header.html' %}
+  <main id="main" tabindex="-1">
+    <section class="privacy-hero">
+      <div class="wrap">
+        <h1>Privacy Policy</h1>
+        <p class="updated">Last updated November 30, 2026</p>
+        <p>This policy explains what information HAVEN collects through this website, why it is collected, and the choices available to you.</p>
+      </div>
+    </section>
+    <div class="wrap policy">
+      <section>
+        <h2>Information we collect</h2>
+        <p>If you use the Contact form, we collect the name, email address, and message you submit. If you join the HAVEN Launch List, we collect the email address you provide. We do not use the Contact form to subscribe you to marketing messages.</p>
+      </section>
+      <section>
+        <h2>How we use information</h2>
+        <p>Contact-form information is used to read and reply to your inquiry. Launch-list information is used to send the HAVEN product-development and launch updates you requested. We do not sell your personal information.</p>
+      </section>
+      <section>
+        <h2>Service providers</h2>
+        <p>HAVEN uses <a href="https://formspree.io/legal/privacy-policy/">Formspree</a> to process Contact form submissions and <a href="https://www.brevo.com/legal/privacypolicy/">Brevo</a> to manage Launch List subscriptions and emails. These providers process information on HAVEN’s behalf under their own privacy terms. Pages also request typefaces from Google Fonts, which may receive technical information such as your IP address when the font files load.</p>
+      </section>
+      <section>
+        <h2>Marketing choices</h2>
+        <p>Joining the Launch List is separate from contacting HAVEN. You may unsubscribe from Launch List emails by using the unsubscribe link included in any marketing email.</p>
+      </section>
+      <section>
+        <h2>Retention</h2>
+        <p>We keep contact and subscription information only as long as reasonably needed for the purposes described above, to maintain unsubscribe preferences, or to meet legal and operational requirements.</p>
+      </section>
+      <section>
+        <h2>Your choices</h2>
+        <p>You may ask to access, correct, or delete personal information associated with your email address. Use the <a href="{{ url_for('contact') }}">Contact page</a> and write “Privacy request” in your message. We may need to verify your identity before completing a request.</p>
+      </section>
+      <section>
+        <h2>Website technology</h2>
+        <p>HAVEN does not currently add analytics or advertising trackers to this website. External destinations such as Formspree, Brevo, GoFundMe, and Google Fonts follow their own privacy and cookie practices.</p>
+      </section>
+      <section>
+        <h2>Updates to this policy</h2>
+        <p>If HAVEN’s information practices change, this page will be updated and the date at the top will be revised.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="wrap">
+      <a class="logo" href="{{ url_for('home') }}">HA<span>V</span>EN</a>
+      <div class="footer-links"><a href="{{ url_for('contact') }}">Contact</a><a href="{{ url_for('privacy') }}">Privacy Policy</a></div>
+    </div>
+  </footer>
+</body>
+</html>

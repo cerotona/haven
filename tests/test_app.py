@@ -15,8 +15,8 @@ class HavenRoutesTest(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         body = response.get_data(as_text=True).lower()
         self.assertIn("brain health", body)
-        self.assertIn("natural energy", body)
-        self.assertIn("hydration", body)
+        self.assertIn("tea-derived energy", body)
+        self.assertIn("hydration-focused formula", body)
         self.assertIn("juice concentrate", body)
         self.assertIn("green tea extract", body)
         self.assertIn("coconut water", body)
@@ -56,6 +56,52 @@ class HavenRoutesTest(unittest.TestCase):
         self.assertIn("natural vitamins and minerals", body)
         self.assertIn("juice concentrate", body)
 
+    def test_privacy_page_explains_collection_and_choices(self):
+        response = self.client.get("/privacy")
+
+        self.assertEqual(response.status_code, 200)
+        body = response.get_data(as_text=True).lower()
+        for expected in (
+            "formspree",
+            "brevo",
+            "name",
+            "email address",
+            "message",
+            "access",
+            "correct",
+            "delete",
+            "do not sell",
+        ):
+            with self.subTest(expected=expected):
+                self.assertIn(expected, body)
+
+    def test_every_public_page_links_to_privacy(self):
+        for path in ("/", "/about", "/contact", "/donate", "/privacy"):
+            with self.subTest(path=path):
+                response = self.client.get(path)
+
+                self.assertEqual(response.status_code, 200)
+                self.assertIn('href="/privacy"', response.get_data(as_text=True))
+
+    def test_public_copy_stays_at_development_stage(self):
+        pages = "\n".join(
+            self.client.get(path).get_data(as_text=True).lower()
+            for path in ("/", "/about", "/contact", "/donate")
+        )
+
+        for unsupported in (
+            "fuel your mind",
+            "help you rehydrate",
+            "natural vitamins. tea energy",
+            "caffeine crashes",
+        ):
+            with self.subTest(unsupported=unsupported):
+                self.assertNotIn(unsupported, pages)
+
+        contact = self.client.get("/contact").get_data(as_text=True).lower()
+        self.assertIn("does not subscribe you", contact)
+        self.assertIn('href="/privacy"', contact)
+
     def test_contact_form_posts_reply_details_to_haven_formspree(self):
         response = self.client.get("/contact")
 
@@ -86,10 +132,9 @@ class HavenRoutesTest(unittest.TestCase):
             response = create_app().test_client().get("/donate")
 
         self.assertEqual(response.status_code, 200)
-        self.assertIn(
-            'href="https://gofund.me/af45cc892">Donate on GoFundMe</a>',
-            response.get_data(as_text=True),
-        )
+        body = response.get_data(as_text=True)
+        self.assertIn('href="https://gofund.me/af45cc892"', body)
+        self.assertIn("Donate on GoFundMe", body)
 
     def test_donate_funding_section_has_an_accessible_heading(self):
         response = self.client.get("/donate")

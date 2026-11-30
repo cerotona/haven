@@ -84,7 +84,7 @@
         <h1>Support HAVEN</h1>
         <p>Contributions will go toward developing HAVEN’s tropical fruit drink. Your support helps cover the work of refining the recipe, testing samples, and preparing for production.</p>
         {% if fundraiser_url %}
-        <a class="checkout-link" href="{{ fundraiser_url }}">Donate on GoFundMe</a>
+        <a class="checkout-link" href="{{ fundraiser_url }}" target="_blank" rel="noopener">Donate on GoFundMe</a>
         {% else %}
         <p class="checkout-status">Contributions will open when our GoFundMe fundraiser launches.</p>
         {% endif %}
@@ -99,6 +99,6 @@
       </ul>
     </section>
   </main>
-  <footer class="footer"><div class="wrap"><a class="logo" href="{{ url_for('home') }}">HA<span>V</span>EN</a></div></footer>
+  <footer class="footer"><div class="wrap"><a class="logo" href="{{ url_for('home') }}">HA<span>V</span>EN</a><p><a class="text-link" href="{{ url_for('privacy') }}">Privacy Policy</a></p></div></footer>
 </body>
 </html>
