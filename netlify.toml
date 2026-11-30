@@ -1,0 +1,8 @@
+# HAVEN is a Flask app exported to static HTML by build_static.py.
+# Netlify installs requirements.txt automatically before running the command.
+[build]
+  command = "python build_static.py --output dist"
+  publish = "dist"
+
+[build.environment]
+  PYTHON_VERSION = "3.13"
